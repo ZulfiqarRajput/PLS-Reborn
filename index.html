@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Legends Smp | PLS S2</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        :root {
+            --primary: #ffaa00; 
+            --secondary: #00f2ff;
+            --discord: #5865F2;
+            --bg-dark: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .pixel-font { font-family: 'VT323', monospace; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; padding: 20px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 900; letter-spacing: -1px; text-transform: uppercase; }
+        .logo span { color: var(--primary); }
+
+        .nav-links a {
+            color: #ccc; text-decoration: none; margin-left: 20px;
+            font-weight: 700; font-size: 0.8rem; text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;
+            background-color: #000;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 12vw, 8rem);
+            font-weight: 900; line-height: 0.9;
+            text-transform: uppercase; margin-bottom: 20px;
+            color: white; 
+            text-shadow: 0 0 20px rgba(255, 170, 0, 0.8);
+        }
+
+        .hero p {
+            font-size: 1.5rem; color: var(--secondary); letter-spacing: 8px;
+            margin-bottom: 40px; font-weight: 300;
+        }
+
+        .ip-container {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--primary);
+            padding: 20px 40px; cursor: pointer; transition: 0.4s;
+            border-radius: 5px; display: inline-flex; align-items: center; gap: 20px;
+        }
+        .ip-container:hover { background: var(--primary); color: #000; transform: scale(1.05); }
+
+        /* --- SECTION GENERIC --- */
+        section { padding: 100px 10%; position: relative; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 3.5rem; text-transform: uppercase; color: var(--primary); }
+        .section-header div { width: 80px; height: 4px; background: var(--secondary); margin: 20px auto; }
+
+        /* --- PLUGINS GRID --- */
+        .plugin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .plugin-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 25px; border-radius: 12px; transition: 0.3s;
+            text-align: center;
+        }
+        .plugin-card:hover { border-color: var(--secondary); transform: translateY(-5px); }
+        .plugin-card i { font-size: 2rem; color: var(--secondary); margin-bottom: 15px; display: block; }
+        .plugin-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #fff; }
+
+        /* --- RULES --- */
+        .rules-container { max-width: 800px; margin: 0 auto; }
+        .rule-item {
+            background: #111; padding: 25px; border-left: 5px solid var(--primary);
+            margin-bottom: 15px; border-radius: 0 10px 10px 0;
+        }
+
+        /* --- DISCORD --- */
+        .discord-box {
+            background: linear-gradient(135deg, #111, #000);
+            padding: 60px; border-radius: 25px; border: 2px solid var(--discord);
+            text-align: center; max-width: 900px; margin: 0 auto;
+        }
+        .discord-btn {
+            display: inline-block; padding: 20px 60px; background: var(--discord);
+            color: #fff; text-decoration: none; font-weight: 900;
+            text-transform: uppercase; border-radius: 5px; transition: 0.3s;
+        }
+
+        /* --- SUPPORT (SLIDING) --- */
+        .contact-box {
+            background: #000; border: 1px solid #333; display: grid; 
+            grid-template-columns: 1fr 1fr; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .contact-info { padding: 50px; background: #111; border-right: 2px solid var(--primary); }
+        .contact-form { padding: 50px; }
+        .gui-input { width: 100%; background: #0a0a0a; border: 1px solid #333; padding: 15px; color: white; margin-bottom: 15px; border-radius: 5px; font-family: inherit; }
+
+        /* --- DONATION SECTION --- */
+        .donate-card { 
+            background: #111; padding: 60px; border-radius: 20px; border: 2px solid var(--primary); 
+            text-align: center; max-width: 900px; margin: auto; 
+            box-shadow: 0 0 30px rgba(255, 170, 0, 0.1); 
+        }
+
+        .mc-btn { display: inline-block; padding: 20px 50px; background: var(--primary); color: #000; text-decoration: none; font-weight: 900; text-transform: uppercase; border-radius: 5px; transition: 0.3s; box-shadow: 0 8px 0 #9c6a05; border:none; width:100%; cursor:pointer; }
+        .mc-btn:hover { transform: translateY(-3px); }
+
+        footer { text-align: center; padding: 60px; color: #444; font-size: 0.8rem; font-weight: 700; }
+
+        @media (max-width: 900px) { .contact-box { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PHOENIX <span>LEGENDS SMP</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#plugins">Plugins</a>
+            <a href="#rules">Rules</a>
+            <a href="#discord">Discord</a>
+            <a href="#contact">Support</a>
+            <a href="#donate" style="color: var(--primary);">Donate</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <h1 class="pixel-font" data-aos="zoom-out">PLS REBORN S2</h1>
+        <p>SURVIVAL REVOLUTIONIZED</p>
+        <div class="ip-container" onclick="copyIP()">
+            <i class="fas fa-network-wired"></i>
+            <div style="text-align: left;">
+                <small style="display: block; font-weight: 900; opacity: 0.6;">SERVER ADDRESS</small>
+                <span class="pixel-font" style="font-size: 1.8rem;" id="ip">PLSRebornS2.aternos.me</span>
+            </div>
+            <i class="fas fa-copy"></i>
+        </div>
+    </section>
+
+    <!-- PLUGINS -->
+    <section id="plugins">
+        <div class="section-header"><h2 class="pixel-font">FEATURES</h2><div></div></div>
+        <div class="plugin-grid">
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-map"></i><h3>Better Structures</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-link"></i><h3>Geyser</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-terminal"></i><h3>CommandPanels</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-door-open"></i><h3>Floodgate</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-star"></i><h3>EssentialsX</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-shield-heart"></i><h3>Keep Items</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-chair"></i><h3>GSit</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-crown"></i><h3>KingdomsX</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-bed"></i><h3>OnePlayerSleep</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-user-tag"></i><h3>Skin Restorer</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-tree"></i><h3>Tree Assist</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-gem"></i><h3>Vein Miner</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-bucket"></i><h3>Villager Bucket</h3></div>
+            <div class="plugin-card" data-aos="fade-up"><i class="fas fa-hammer"></i><h3>WorldEdit</h3></div>
+        </div>
+    </section>
+
+    <!-- RULES -->
+    <section id="rules" style="background: #050505;">
+        <div class="section-header"><h2 class="pixel-font">CONDUCT</h2><div></div></div>
+        <div class="rules-container">
+            <div class="rule-item" data-aos="fade-right"><h4>01. NO HACKING</h4><p>Usage of clients like X-Ray results in a permanent ban.</p></div>
+            <div class="rule-item" data-aos="fade-right"><h4>02. NO NSFW</h4><p>Keep builds and chat appropriate for everyone.</p></div>
+            <div class="rule-item" data-aos="fade-right"><h4>03. NO LAGGING MACHINES</h4><p>Purposeful lag creation is strictly forbidden.</p></div>
+            <div class="rule-item" data-aos="fade-right"><h4>04. NO TOXICITY</h4><p>No hate speech or extreme harassment.</p></div>
+        </div>
+    </section>
+
+    <!-- DISCORD -->
+    <section id="discord">
+        <div class="section-header"><h2 class="pixel-font">COMMUNITY</h2><div></div></div>
+        <div class="discord-box" data-aos="zoom-in">
+            <p>Join our Discord and send your username in the <strong>#whitelist-username</strong> channel to get whitelisted. The server IP and full rules are provided there as well!</p>
+    
+            <a href="https://discord.gg/BYWyGu66" target="_blank" class="discord-btn"><i class="fab fa-discord"></i> JOIN DISCORD</a>
+        </div>
+    </section>
+
+    <!-- SUPPORT (SLIDING) -->
+    <section id="contact">
+        <div class="section-header"><h2 class="pixel-font">HELP DESK</h2><div></div></div>
+        <div class="contact-box" data-aos="slide-left">
+            <div class="contact-info">
+                <h2 class="pixel-font" style="font-size: 2.5rem; color: var(--primary);">SUPPORT</h2>
+                <p style="margin: 15px 0;">Handled by Zulfiqar Rajput.</p>
+                <p><i class="fab fa-discord" style="color:var(--discord)"></i> zulfiqar_raja</p>
+                <p><i class="fas fa-envelope" style="color:var(--primary)"></i> rajputzulfiqar14@gmail.com</p>
+            </div>
+            <div class="contact-form">
+                <form action="https://formspree.io/f/mwvqvpvd" method="POST">
+                    <input type="email" name="email" class="gui-input" placeholder="Your Email" required>
+                    <textarea name="message" class="gui-input" rows="4" placeholder="How can we help?" required></textarea>
+                    <button type="submit" class="mc-btn">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- DONATE (SCROLLABLE) -->
+    <section id="donate">
+        <div class="section-header"><h2 class="pixel-font">Donations</h2><div></div></div>
+        <div class="donate-card" data-aos="fade-up">
+            <h2 class="pixel-font" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;">SUPPORT THE SERVER</h2>
+            <p style="color: #ccc; line-height: 1.6; font-size: 1.1rem;">
+                All donations will go toward supporting our Aternos server boosts. Since Aternos requires account verification to boost the server, we contribute funds to a trusted person who completes all 5 boosts for us. This helps keep the server running smoothly and improves performance for everyone.
+            </p>
+        </div>
+    </section>
+
+    <footer><p>PHOENIX LEGENDS SMP &copy; 2024 | OWNED BY CHIEF</p></footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        function copyIP() {
+            const ip = "PLSRebornS2.aternos.me";
+            navigator.clipboard.writeText(ip);
+            const span = document.getElementById('ip');
+            span.innerText = "IP COPIED!";
+            setTimeout(() => { span.innerText = ip; }, 2000);
+        }
+    </script>
+</body>
+</html>
